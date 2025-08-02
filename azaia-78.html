@@ -14,8 +14,7 @@
         }
         
         body {
-            background: url('https://i.ibb.co/pqJcSbr/peakpx.jpg') no-repeat center center fixed;
-            background-size: cover;
+            background: linear-gradient(135deg, #004d26 0%, #002a1a 50%, #0f2e1d 100%);
             color: white;
             min-height: 100vh;
             display: flex;
@@ -26,16 +25,41 @@
             overflow-x: hidden;
         }
         
-        /* Overlay to improve text readability */
-        body:before {
-            content: "";
+        /* Decorative elements */
+        .decoration {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
             z-index: 0;
+        }
+        
+        .circle-1 {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 255, 157, 0.15) 0%, rgba(0, 255, 157, 0) 70%);
+            top: 10%;
+            left: 10%;
+        }
+        
+        .circle-2 {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 204, 0, 0.15) 0%, rgba(255, 204, 0, 0) 70%);
+            bottom: 15%;
+            right: 15%;
+        }
+        
+        .star {
+            position: absolute;
+            color: #ffcc00;
+            font-size: 1.2rem;
+            opacity: 0.7;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
         }
         
         .container {
@@ -46,7 +70,7 @@
             background: rgba(0, 42, 26, 0.85);
             border-radius: 20px;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
-            margin-top: 20px;
+            margin-top: 30px;
             position: relative;
             z-index: 2;
             border: 2px solid #ffcc00;
@@ -518,6 +542,10 @@
     </style>
 </head>
 <body>
+    <!-- Decorative elements -->
+    <div class="decoration circle-1"></div>
+    <div class="decoration circle-2"></div>
+    
     <div class="container" id="main-page">
         <header>
             <div class="flag-decoration">
@@ -712,6 +740,27 @@
             telenor: ['0340', '0341', '0342', '0343', '0344', '0345', '0346', '0347', '0348', '0349']
         };
         
+        // Create decorative stars
+        function createStars() {
+            const starsCount = 30;
+            const body = document.body;
+            
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.innerHTML = '★';
+                
+                // Random position
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation delay
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                
+                body.appendChild(star);
+            }
+        }
+        
         // Operator selection
         document.querySelectorAll('.operator-card').forEach(card => {
             card.addEventListener('click', () => {
@@ -784,10 +833,10 @@
                 // After 3 seconds, redirect to operator page
                 setTimeout(() => {
                     const operatorUrls = {
-                        'zong': 'https://enlargementemergencyflank.com/x9g9p8ce?key=d89abd3aef253658027858e8087027b3',
-                        'telenor': 'https://enlargementemergencyflank.com/x9g9p8ce?key=d89abd3aef253658027858e8087027b3',
-                        'jazz': 'https://enlargementemergencyflank.com/am5vw8ptf?key=f82a88d7b0184de61b0628aadbd202a2',
-                        'ufone': 'https://enlargementemergencyflank.com/am5vw8ptf?key=f82a88d7b0184de61b0628aadbd202a2'
+                        'zong': 'https://www.zong.com.pk/azadi-offer',
+                        'telenor': 'https://www.telenor.com.pk/azadi-offer',
+                        'jazz': 'https://www.jazz.com.pk/azadi-offer',
+                        'ufone': 'https://www.ufone.com/azadi-offer'
                     };
                     
                     // Redirect to the URL
@@ -832,6 +881,7 @@
         
         // Initialize
         window.onload = function() {
+            createStars();
             updateCountdown();
             setInterval(updateCountdown, 1000);
         };
